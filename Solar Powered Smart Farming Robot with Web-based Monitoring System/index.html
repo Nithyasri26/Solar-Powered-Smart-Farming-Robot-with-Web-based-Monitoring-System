@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFarm AI - Robot Management System</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    🤖 SmartFarm AI Control Center
+                </div>
+                <div class="status-indicators">
+                    <div class="status-item">
+                        <div class="status-dot online"></div>
+                        Robot Online
+                    </div>
+                    <div class="status-item">
+                        🔋 <span id="batteryLevel">87%</span>
+                    </div>
+                    <div class="status-item">
+                        📡 <span id="signalStrength">Strong</span>
+                    </div>
+                    <div class="status-item">
+                        📍 <span id="gpsStatus">GPS Lock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <div class="container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+                <button class="tab-btn" onclick="showTab('control')">🎮 Manual Control</button>
+                <button class="tab-btn" onclick="showTab('monitoring')">📈 Monitoring</button>
+                <button class="tab-btn" onclick="showTab('ai-insights')">🧠 AI Insights</button>
+                <button class="tab-btn" onclick="showTab('tasks')">📅 Task Management</button>
+                <button class="tab-btn" onclick="showTab('settings')">⚙️ Settings</button>
+                <button class="tab-btn" onclick="showTab('analytics')">📊 Analytics</button>
+                <button class="tab-btn" onclick="showTab('alerts')">🚨 Alerts</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="grid grid-4">
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value" id="totalArea">24.5</span>
+                            <span class="metric-label">Acres Covered</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value" id="plantsMonitored">1,247</span>
+                            <span class="metric-label">Plants Monitored</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value" id="waterUsed">890L</span>
+                            <span class="metric-label">Water Used Today</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value" id="healthScore">94%</span>
+                            <span class="metric-label">Crop Health Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <!-- Live Camera Feed -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📹</div>
+                                Live Camera Feed
+                            </h3>
+                        </div>
+                        <div class="video-container">
+                            <div class="video-placeholder">
+                                📹 Live Feed from Robot Camera<br>
+                                <small>Real-time field monitoring</small>
+                            </div>
+                            <div class="video-controls">
+                                <button class="btn btn-primary">📹 Record</button>
+                                <button class="btn btn-primary">📸 Capture</button>
+                                <button class="btn btn-primary">🔍 Zoom</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Robot Status -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🤖</div>
+                                Robot Status
+                            </h3>
+                        </div>
+                        <div class="grid grid-2">
+                            <div>
+                                <div class="control-label">Battery Level</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 87%"></div>
+                                </div>
+                                <small>87% - 4.2 hours remaining</small>
+                            </div>
+                            <div>
+                                <div class="control-label">Water Tank</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <small>65% - 12.3L remaining</small>
+                            </div>
+                            <div>
+                                <div class="control-label">Seed Hopper</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 42%"></div>
+                                </div>
+                                <small>42% - Refill soon</small>
+                            </div>
+                            <div>
+                                <div class="control-label">System Health</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 98%"></div>
+                                </div>
+                                <small>98% - All systems operational</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">📋</div>
+                            Recent Activity
+                        </h3>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Activity</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>14:32</td>
+                                <td>Watering Zone A</td>
+                                <td>GPS: 12.9716, 77.5946</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:15</td>
+                                <td>Disease Detection Scan</td>
+                                <td>Zone B - Row 12</td>
+                                <td><span style="color: #f59e0b;">⚠ Issues Found</span></td>
+                            </tr>
+                            <tr>
+                                <td>13:45</td>
+                                <td>Seeding Operation</td>
+                                <td>Zone C - New Plot</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>13:20</td>
+                                <td>Soil Analysis</td>
+                                <td>Zone A - pH Testing</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manual Control Tab -->
+            <div id="control" class="tab-content">
+                <div class="grid grid-2">
+                    <!-- Robot Movement Control -->
+                    <div class="control-panel">
+                        <h3 style="text-align: center; margin-bottom: 2rem;">🎮 Robot Movement Control</h3>
+                        
+                        <!-- Joystick -->
+                        <div class="joystick-container">
+                            <div class="joystick" id="joystick">
+                                <div class="joystick-knob" id="joystick-knob"></div>
+                            </div>
+                        </div>
+
+                        <!-- Direction Buttons -->
+                        <div class="direction-buttons">
+                            <button class="dir-btn" onmousedown="moveRobot('forward')" onmouseup="stopRobot()">↑</button>
+                            <button class="dir-btn" onmousedown="moveRobot('left')" onmouseup="stopRobot()">←</button>
+                            <button class="dir-btn" onmousedown="moveRobot('right')" onmouseup="stopRobot()">→</button>
+                            <button class="dir-btn" onmousedown="moveRobot('backward')" onmouseup="stopRobot()">↓</button>
+                        </div>
+
+                        <!-- Speed Control -->
+                        <div class="control-group">
+                            <label class="control-label">Speed Control: <span id="speedValue">50%</span></label>
+                            <input type="range" class="slider" min="0" max="100" value="50" id="speedSlider" oninput="updateSpeed(this.value)">
+                        </div>
+
+                        <!-- Emergency Stop -->
+                        <div style="text-align: center;">
+                            <button class="emergency-stop" onclick="emergencyStop()">
+                                🛑<br>EMERGENCY<br>STOP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Farming Operations Control -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🌱</div>
+                                Farming Operations
+                            </h3>
+                        </div>
+
+                        <!-- Watering System -->
+                        <div class="control-group">
+                            <h4>💧 Watering System</h4>
+                            <div class="grid grid-2">
+                                <div>
+                                    <label class="control-label">Flow Rate: <span id="flowRate">2.5L/min</span></label>
+                                    <input type="range" class="slider" min="0" max="5" step="0.1" value="2.5" id="flowSlider" oninput="updateFlowRate(this.value)">
+                                </div>
+                                <div>
+                                    <label class="control-label">Duration: <span id="waterDuration">5 min</span></label>
+                                    <input type="range" class="slider" min="1" max="30" value="5" id="durationSlider" oninput="updateDuration(this.value)">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-primary" id="waterBtn" onclick="toggleWatering()">💧 Start Watering</button>
+                                <button class="btn btn-warning" onclick="pauseWatering()">⏸️ Pause</button>
+                            </div>
+                        </div>
+
+                        <!-- Seeding System -->
+                        <div class="control-group">
+                            <h4>🌱 Seeding System</h4>
+                            <div class="grid grid-2">
+                                <div>
+                                    <label class="form-label">Seed Type</label>
+                                    <select class="form-select" id="seedType">
+                                        <option value="wheat">Wheat</option>
+                                        <option value="rice">Rice</option>
+                                        <option value="corn">Corn</option>
+                                        <option value="tomato">Tomato</option>
+                                        <option value="carrot">Carrot</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="control-label">Density: <span id="seedDensity">50 seeds/m²</span></label>
+                                    <input type="range" class="slider" min="10" max="100" value="50" id="densitySlider" oninput="updateDensity(this.value)">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-success" id="seedBtn" onclick="toggleSeeding()">🌱 Start Seeding</button>
+                                <button class="btn btn-warning" onclick="pauseSeeding()">⏸️ Pause</button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="control-group">
+                            <h4>⚡ Quick Actions</h4>
+                            <div class="grid grid-2">
+                                <button class="btn btn-primary" onclick="takePhoto()">📸 Take Photo</button>
+                                <button class="btn btn-primary" onclick="startRecording()">📹 Record Video</button>
+                                <button class="btn btn-warning" onclick="returnToBase()">🏠 Return to Base</button>
+                                <button class="btn btn-success" onclick="startPatrol()">🚶 Start Patrol</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">📹</div>
+                            Camera Controls
+                        </h3>
+                    </div>
+                    <div class="grid grid-3">
+                        <div>
+                            <label class="control-label">Zoom: <span id="zoomLevel">1.0x</span></label>
+                            <input type="range" class="slider" min="1" max="10" step="0.1" value="1" id="zoomSlider" oninput="updateZoom(this.value)">
+                        </div>
+                        <div>
+                            <label class="control-label">Brightness: <span id="brightness">50%</span></label>
+                            <input type="range" class="slider" min="0" max="100" value="50" id="brightnessSlider" oninput="updateBrightness(this.value)">
+                        </div>
+                        <div>
+                            <label class="control-label">Contrast: <span id="contrast">50%</span></label>
+                            <input type="range" class="slider" min="0" max="100" value="50" id="contrastSlider" oninput="updateContrast(this.value)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitoring Tab -->
+            <div id="monitoring" class="tab-content">
+                <div class="grid grid-3">
+                    <!-- Soil Sensors -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🌍</div>
+                                Soil Sensors
+                            </h3>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value" id="soilMoisture">67%</span>
+                            <span class="metric-label">Soil Moisture</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 67%"></div>
+                        </div>
+                        
+                        <div class="metric" style="margin-top: 1rem;">
+                            <span class="metric-value" id="soilPH">6.8</span>
+                            <span class="metric-label">Soil pH</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 68%"></div>
+                        </div>
+
+                        <div style="margin-top: 1rem;">
+                            <strong>NPK Levels:</strong><br>
+                            <small>N: 42mg/kg | P: 18mg/kg | K: 156mg/kg</small>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Sensors -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🌡️</div>
+                                Environment
+                            </h3>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value" id="temperature">28°C</span>
+                            <span class="metric-label">Temperature</span>
+                        </div>
+                        
+                        <div class="metric" style="margin-top: 1rem;">
+                            <span class="metric-value" id="humidity">72%</span>
+                            <span class="metric-label">Humidity</span>
+                        </div>
+                        
+                        <div class="metric" style="margin-top: 1rem;">
+                            <span class="metric-value" id="lightIntensity">45,000</span>
+                            <span class="metric-label">Light (Lux)</span>
+                        </div>
+
+                        <div style="margin-top: 1rem;">
+                            <strong>Weather:</strong> ☀️ Sunny<br>
+                            <small>Wind: 12 km/h | UV Index: 7</small>
+                        </div>
+                    </div>
+
+                    <!-- Robot Location -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📍</div>
+                                Robot Location
+                            </h3>
+                        </div>
+                        <div>
+                            <strong>GPS Coordinates:</strong><br>
+                            <span id="gpsCoords">12.9716°N, 77.5946°E</span>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <strong>Current Zone:</strong> Zone A - Section 3<br>
+                            <strong>Battery Range:</strong> 2.4 km remaining
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary">🗺️ View on Map</button>
+                            <button class="btn btn-success">📍 Set Waypoint</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Data Charts -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📈</div>
+                                Soil Moisture Trend (24h)
+                            </h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas class="chart" id="moistureChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🌡️</div>
+                                Temperature & Humidity (24h)
+                            </h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas class="chart" id="tempChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Export -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">💾</div>
+                            Data Export & Reports
+                        </h3>
+                    </div>
+                    <div class="grid grid-3">
+                        <button class="btn btn-primary" onclick="exportData('csv')">📊 Export CSV</button>
+                        <button class="btn btn-primary" onclick="exportData('excel')">📈 Export Excel</button>
+                        <button class="btn btn-primary" onclick="generateReport()">📄 Generate Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Tab -->
+            <div id="ai-insights" class="tab-content">
+                <div class="grid grid-2">
+                    <!-- Disease Detection -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🔍</div>
+                                Disease Detection Results
+                            </h3>
+                        </div>
+                        <div class="alert alert-warning">
+                            <strong>⚠️ Alert:</strong> Potential fungal infection detected in Zone B
+                        </div>
+                        
+                        <div style="margin: 1rem 0;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzM3NDE1MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNyb3AgSW1hZ2U8L3RleHQ+PC9zdmc+" style="width: 100%; border-radius: 8px;">
+                        </div>
+
+                        <div>
+                            <strong>Analysis Results:</strong>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                                <li>Disease: Early Blight (87% confidence)</li>
+                                <li>Affected Area: ~15% of Zone B</li>
+                                <li>Severity: Moderate</li>
+                                <li>Recommended Action: Apply fungicide treatment</li>
+                            </ul>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="viewDetectionDetails()">View Detailed Analysis</button>
+                    </div>
+
+                    <!-- Crop Health Overview -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🌱</div>
+                                Crop Health Overview
+                            </h3>
+                        </div>
+                        
+                        <div class="metric">
+                            <span class="metric-value" style="color: #10b981;">94%</span>
+                            <span class="metric-label">Overall Health Score</span>
+                        </div>
+
+                        <div style="margin: 1.5rem 0;">
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Zone A:</strong> Excellent (98%)
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 98%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Zone B:</strong> Good (85%)
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%; background: #f59e0b;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Zone C:</strong> Excellent (97%)
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 97%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <strong>Growth Statistics:</strong><br>
+                            <small>Plants Counted: 1,247 | Average Height: 32cm | Growth Rate: +2.1cm/week</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">🧠</div>
+                            AI Recommendations
+                        </h3>
+                    </div>
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>💧 Irrigation Recommendations</h4>
+                            <div class="alert alert-info">
+                                <strong>Optimal watering time:</strong> Tomorrow 6:00 AM<br>
+                                <strong>Recommended amount:</strong> 15L per zone<br>
+                                <strong>Reason:</strong> Weather forecast shows high temperatures
+                            </div>
+                            
+                            <h4>🌱 Seeding Recommendations</h4>
+                            <div class="alert alert-success">
+                                <strong>Best planting window:</strong> Next week<br>
+                                <strong>Recommended crop:</strong> Winter vegetables<br>
+                                <strong>Expected yield:</strong> +23% compared to last season
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4>⚠️ Attention Required</h4>
+                            <div class="alert alert-warning">
+                                <strong>Zone B - Row 12:</strong> Fungal infection spreading<br>
+                                <strong>Action:</strong> Apply treatment within 48 hours
+                            </div>
+                            
+                            <h4>🎯 Optimization Opportunities</h4>
+                            <div class="alert alert-info">
+                                <strong>Water savings:</strong> Switch to drip irrigation for 12% less usage<br>
+                                <strong>Efficiency gain:</strong> Adjust seeding pattern for 8% better coverage
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plant Gallery -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">📸</div>
+                            Recent Plant Images
+                        </h3>
+                    </div>
+                    <div class="grid grid-4">
+                        <div style="text-align: center;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMTBiOTgxIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5IZWFsdGh5PC90ZXh0Pjwvc3ZnPg==" style="width: 100%; border-radius: 8px;">
+                            <small>Healthy Plant</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjU5ZTBiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5EaXNlYXNlZDwvdGV4dD48L3N2Zz4=" style="width: 100%; border-radius: 8px;">
+                            <small>Disease Detected</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMTBiOTgxIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5Hcm93aW5nPC90ZXh0Pjwvc3ZnPg==" style="width: 100%; border-radius: 8px;">
+                            <small>Growing Well</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWY0NDQ0Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5QZXN0PC90ZXh0Pjwvc3ZnPg==" style="width: 100%; border-radius: 8px;">
+                            <small>Pest Detected</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Management Tab -->
+            <div id="tasks" class="tab-content">
+                <div class="grid grid-2">
+                    <!-- Task Calendar -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📅</div>
+                                Task Calendar - November 2024
+                            </h3>
+                        </div>
+                        <div class="calendar">
+                            <div class="calendar-header">
+                                November 2024
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-cell" style="color: #999;">31</div>
+                                <div class="calendar-cell">1</div>
+                                <div class="calendar-cell">2</div>
+                                <div class="calendar-cell has-task">3</div>
+                                <div class="calendar-cell">4</div>
+                                <div class="calendar-cell has-task">5</div>
+                                <div class="calendar-cell">6</div>
+                                <div class="calendar-cell">7</div>
+                                <div class="calendar-cell has-task">8</div>
+                                <div class="calendar-cell">9</div>
+                                <div class="calendar-cell">10</div>
+                                <div class="calendar-cell">11</div>
+                                <div class="calendar-cell has-task">12</div>
+                                <div class="calendar-cell">13</div>
+                                <div class="calendar-cell">14</div>
+                                <div class="calendar-cell has-task">15</div>
+                                <div class="calendar-cell">16</div>
+                                <div class="calendar-cell">17</div>
+                                <div class="calendar-cell">18</div>
+                                <div class="calendar-cell has-task">19</div>
+                                <div class="calendar-cell">20</div>
+                                <div class="calendar-cell">21</div>
+                                <div class="calendar-cell has-task">22</div>
+                                <div class="calendar-cell">23</div>
+                                <div class="calendar-cell">24</div>
+                                <div class="calendar-cell">25</div>
+                                <div class="calendar-cell has-task">26</div>
+                                <div class="calendar-cell">27</div>
+                                <div class="calendar-cell" style="background: #667eea; color: white;">28</div>
+                                <div class="calendar-cell">29</div>
+                                <div class="calendar-cell has-task">30</div>
+                                <div class="calendar-cell" style="color: #999;">1</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create New Task -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">➕</div>
+                                Create New Task
+                            </h3>
+                        </div>
+                        <form onsubmit="createTask(event)">
+                            <div class="form-group">
+                                <label class="form-label">Task Type</label>
+                                <select class="form-select" id="taskType">
+                                    <option value="watering">💧 Watering</option>
+                                    <option value="seeding">🌱 Seeding</option>
+                                    <option value="monitoring">👁️ Monitoring</option>
+                                    <option value="treatment">💊 Treatment</option>
+                                    <option value="harvest">🌾 Harvest</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Zone</label>
+                                <select class="form-select" id="taskZone">
+                                    <option value="zone-a">Zone A</option>
+                                    <option value="zone-b">Zone B</option>
+                                    <option value="zone-c">Zone C</option>
+                                    <option value="all">All Zones</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Scheduled Date & Time</label>
+                                <input type="datetime-local" class="form-input" id="taskDateTime">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Duration (minutes)</label>
+                                <input type="number" class="form-input" id="taskDuration" min="1" max="480" value="30">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="taskPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Notes</label>
+                                <textarea class="form-input" id="taskNotes" rows="3" placeholder="Additional task details..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Task</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Upcoming Tasks -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">⏰</div>
+                            Upcoming Tasks
+                        </h3>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Task</th>
+                                <th>Zone</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tomorrow 06:00</td>
+                                <td>💧 Morning Watering</td>
+                                <td>Zone A, B</td>
+                                <td><span style="color: #f59e0b;">High</span></td>
+                                <td><span style="color: #64748b;">Scheduled</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                                    <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tomorrow 14:00</td>
+                                <td>👁️ Disease Monitoring</td>
+                                <td>Zone B</td>
+                                <td><span style="color: #ef4444;">Urgent</span></td>
+                                <td><span style="color: #64748b;">Scheduled</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                                    <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dec 1, 08:00</td>
+                                <td>🌱 Winter Seeding</td>
+                                <td>Zone C</td>
+                                <td><span style="color: #10b981;">Medium</span></td>
+                                <td><span style="color: #64748b;">Scheduled</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                                    <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Task History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">📋</div>
+                            Task History (Last 7 Days)
+                        </h3>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Task</th>
+                                <th>Zone</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nov 27, 14:32</td>
+                                <td>💧 Watering</td>
+                                <td>Zone A</td>
+                                <td>25 min</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                                <td>98%</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 27, 13:45</td>
+                                <td>🌱 Seeding</td>
+                                <td>Zone C</td>
+                                <td>42 min</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                                <td>94%</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 26, 09:15</td>
+                                <td>👁️ Monitoring</td>
+                                <td>All Zones</td>
+                                <td>67 min</td>
+                                <td><span style="color: #10b981;">✓ Completed</span></td>
+                                <td>96%</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 25, 16:20</td>
+                                <td>💊 Treatment</td>
+                                <td>Zone B</td>
+                                <td>18 min</td>
+                                <td><span style="color: #f59e0b;">⚠ Partial</span></td>
+                                <td>76%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="grid grid-2">
+                    <!-- Robot Configuration -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🤖</div>
+                                Robot Configuration
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Robot Name</label>
+                            <input type="text" class="form-input" value="FarmBot-Alpha-01" id="robotName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Maximum Speed</label>
+                            <input type="range" class="slider" min="10" max="100" value="75" id="maxSpeedSetting">
+                            <small>Current: 75%</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Auto-Return Battery Level</label>
+                            <input type="range" class="slider" min="10" max="50" value="20" id="autoReturnBattery">
+                            <small>Return to base when battery drops below 20%</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Working Hours</label>
+                            <div class="grid grid-2">
+                                <input type="time" class="form-input" value="06:00" id="workStartTime">
+                                <input type="time" class="form-input" value="18:00" id="workEndTime">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Save Robot Settings</button>
+                    </div>
+
+                    <!-- Sensor Calibration -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">🔧</div>
+                                Sensor Calibration
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Soil Moisture Sensor</label>
+                            <div class="grid grid-2">
+                                <input type="number" class="form-input" placeholder="Dry (0%)" value="0">
+                                <input type="number" class="form-input" placeholder="Wet (100%)" value="1023">
+                            </div>
+                            <button class="btn btn-warning" style="margin-top: 0.5rem;">Calibrate Moisture</button>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">pH Sensor</label>
+                            <div class="grid grid-2">
+                                <input type="number" class="form-input" placeholder="pH 4.0" value="512">
+                                <input type="number" class="form-input" placeholder="pH 10.0" value="768">
+                            </div>
+                            <button class="btn btn-warning" style="margin-top: 0.5rem;">Calibrate pH</button>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Camera Settings</label>
+                            <div class="grid grid-2">
+                                <div>
+                                    <label class="control-label">Resolution</label>
+                                    <select class="form-select">
+                                        <option>1920x1080</option>
+                                        <option>1280x720</option>
+                                        <option>640x480</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="control-label">Frame Rate</label>
+                                    <select class="form-select">
+                                        <option>30 FPS</option>
+                                        <option>25 FPS</option>
+                                        <option>15 FPS</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Save Sensor Settings</button>
+                    </div>
+                </div>
+
+                <!-- Network Settings -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📡</div>
+                                Network Configuration
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">WiFi Network</label>
+                            <select class="form-select">
+                                <option>FarmNetwork_5G (Connected)</option>
+                                <option>FarmNetwork_2.4G</option>
+                                <option>MobileHotspot</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">MQTT Broker</label>
+                            <input type="text" class="form-input" value="mqtt.farmbot.local:1883">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Update Server</label>
+                            <input type="text" class="form-input" value="updates.smartfarm.io">
+                        </div>
+                        <button class="btn btn-primary">Test Connection</button>
+                        <button class="btn btn-success">Save Network Settings</button>
+                    </div>
+
+                    <!-- User Management -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">👥</div>
+                                User Management
+                            </h3>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>admin</td>
+                                    <td>Administrator</td>
+                                    <td>Nov 28, 14:35</td>
+                                    <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>farmer01</td>
+                                    <td>Operator</td>
+                                    <td>Nov 27, 09:12</td>
+                                    <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-success" style="margin-top: 1rem;" onclick="showModal('addUserModal')">Add New User</button>
+                    </div>
+                </div>
+
+                <!-- Farm Configuration -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">🌾</div>
+                            Farm Configuration
+                        </h3>
+                    </div>
+                    <div class="grid grid-3">
+                        <div class="form-group">
+                            <label class="form-label">Farm Name</label>
+                            <input type="text" class="form-input" value="Green Valley Farm">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Total Area (acres)</label>
+                            <input type="number" class="form-input" value="25.5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time Zone</label>
+                            <select class="form-select">
+                                <option>Asia/Kolkata (IST)</option>
+                                <option>UTC</option>
+                                <option>America/New_York</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Zone Configuration</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Zone</th>
+                                <th>Area (acres)</th>
+                                <th>Crop Type</th>
+                                <th>Planted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Zone A</td>
+                                <td>8.5</td>
+                                <td>Wheat</td>
+                                <td>Oct 15, 2024</td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Zone B</td>
+                                <td>9.2</td>
+                                <td>Rice</td>
+                                <td>Sep 28, 2024</td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Zone C</td>
+                                <td>7.8</td>
+                                <td>Corn</td>
+                                <td>Nov 01, 2024</td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-success" style="margin-top: 1rem;">Add New Zone</button>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-content">
+                <div class="grid grid-4">
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value">₹45,320</span>
+                            <span class="metric-label">Revenue This Month</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value">₹18,450</span>
+                            <span class="metric-label">Operating Costs</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value">₹26,870</span>
+                            <span class="metric-label">Net Profit</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="metric">
+                            <span class="metric-value">146%</span>
+                            <span class="metric-label">ROI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <!-- Resource Usage -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">💧</div>
+                                Resource Usage (This Month)
+                            </h3>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Water Usage:</strong> 12,450L
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                                <small>78% of monthly allocation</small>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Seeds Used:</strong> 145kg
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <small>65% of inventory</small>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Energy Consumption:</strong> 1,234 kWh
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 82%"></div>
+                                </div>
+                                <small>82% renewable (solar)</small>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Fertilizer Applied:</strong> 89kg
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 44%"></div>
+                                </div>
+                                <small>44% of recommended amount</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Efficiency Metrics -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📊</div>
+                                Efficiency Metrics
+                            </h3>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div class="metric">
+                                <span class="metric-value">96.2%</span>
+                                <span class="metric-label">Task Completion Rate</span>
+                            </div>
+                            <div class="metric" style="margin-top: 1rem;">
+                                <span class="metric-value">87%</span>
+                                <span class="metric-label">Water Use Efficiency</span>
+                            </div>
+                            <div class="metric" style="margin-top: 1rem;">
+                                <span class="metric-value">42 hrs</span>
+                                <span class="metric-label">Robot Uptime (Weekly)</span>
+                            </div>
+                            <div class="metric" style="margin-top: 1rem;">
+                                <span class="metric-value">+23%</span>
+                                <span class="metric-label">Yield Improvement</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yield Prediction -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">🌾</div>
+                            Yield Prediction & Harvest Schedule
+                        </h3>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Zone</th>
+                                <th>Crop</th>
+                                <th>Planted</th>
+                                <th>Expected Harvest</th>
+                                <th>Predicted Yield</th>
+                                <th>Market Price</th>
+                                <th>Est. Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Zone A</td>
+                                <td>Wheat</td>
+                                <td>Oct 15</td>
+                                <td>Mar 20, 2025</td>
+                                <td>2.8 tons</td>
+                                <td>₹25,000/ton</td>
+                                <td>₹70,000</td>
+                            </tr>
+                            <tr>
+                                <td>Zone B</td>
+                                <td>Rice</td>
+                                <td>Sep 28</td>
+                                <td>Jan 15, 2025</td>
+                                <td>3.2 tons</td>
+                                <td>₹22,000/ton</td>
+                                <td>₹70,400</td>
+                            </tr>
+                            <tr>
+                                <td>Zone C</td>
+                                <td>Corn</td>
+                                <td>Nov 01</td>
+                                <td>Feb 28, 2025</td>
+                                <td>2.1 tons</td>
+                                <td>₹18,000/ton</td>
+                                <td>₹37,800</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 1rem;">
+                        <strong>Total Expected Revenue:</strong> ₹1,78,200 | 
+                        <strong>Estimated Profit Margin:</strong> 67%
+                    </div>
+                </div>
+
+                <!-- Cost Analysis -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">💰</div>
+                                Cost Breakdown (Monthly)
+                            </h3>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Seeds & Supplies:</span>
+                                <strong>₹8,450</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Water & Irrigation:</span>
+                                <strong>₹3,200</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Energy Costs:</span>
+                                <strong>₹2,100</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Fertilizer & Chemicals:</span>
+                                <strong>₹2,890</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Robot Maintenance:</span>
+                                <strong>₹1,810</strong>
+                            </div>
+                            <hr>
+                            <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                                <span>Total:</span>
+                                <span>₹18,450</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📈</div>
+                                Performance Trends
+                            </h3>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="margin-bottom: 1rem;">
+                                <strong>vs. Last Month:</strong><br>
+                                <span style="color: #10b981;">↗ Yield: +12%</span><br>
+                                <span style="color: #10b981;">↗ Efficiency: +8%</span><br>
+                                <span style="color: #ef4444;">↘ Costs: +3%</span>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>vs. Last Year:</strong><br>
+                                <span style="color: #10b981;">↗ Revenue: +34%</span><br>
+                                <span style="color: #10b981;">↗ Profit: +28%</span><br>
+                                <span style="color: #10b981;">↗ Water Efficiency: +19%</span>
+                            </div>
+                            <div>
+                                <strong>Recommendations:</strong><br>
+                                <small>• Consider expanding Zone C by 2 acres</small><br>
+                                <small>• Optimize watering schedule for 15% savings</small><br>
+                                <small>• Upgrade to drought-resistant varieties</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div id="alerts" class="tab-content">
+                <!-- Current Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">🚨</div>
+                            Active Alerts
+                        </h3>
+                    </div>
+                    <div class="alert alert-danger">
+                        <strong>🚨 URGENT:</strong> Battery level critically low (12%) - Robot returning to base
+                        <button class="btn btn-danger" style="margin-left: 1rem; padding: 0.25rem 0.5rem;">Acknowledge</button>
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>⚠️ WARNING:</strong> Fungal infection spreading in Zone B - Treatment recommended within 24h
+                        <button class="btn btn-warning" style="margin-left: 1rem; padding: 0.25rem 0.5rem;">View Details</button>
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>ℹ️ INFO:</strong> Scheduled watering for Zone A completed successfully
+                        <button class="btn btn-primary" style="margin-left: 1rem; padding: 0.25rem 0.5rem;">Dismiss</button>
+                    </div>
+                </div>
+
+                <!-- Alert Settings -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">⚙️</div>
+                                Alert Configuration
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Battery Alert Threshold</label>
+                            <input type="range" class="slider" min="10" max="50" value="20" id="batteryAlert">
+                            <small>Alert when battery drops below 20%</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Soil Moisture Alert</label>
+                            <input type="range" class="slider" min="20" max="80" value="30" id="moistureAlert">
+                            <small>Alert when soil moisture drops below 30%</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Temperature Alert Range</label>
+                            <div class="grid grid-2">
+                                <input type="number" class="form-input" placeholder="Min °C" value="10">
+                                <input type="number" class="form-input" placeholder="Max °C" value="40">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Disease Detection Sensitivity</label>
+                            <select class="form-select">
+                                <option>High (80% confidence)</option>
+                                <option selected>Medium (85% confidence)</option>
+                                <option>Low (90% confidence)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Save Alert Settings</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <div class="card-icon">📧</div>
+                                Notification Preferences
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Notifications</label>
+                            <input type="email" class="form-input" value="farmer@greenvalley.com">
+                            <div style="margin-top: 0.5rem;">
+                                <label><input type="checkbox" checked> Critical alerts</label><br>
+                                <label><input type="checkbox" checked> Task completions</label><br>
+                                <label><input type="checkbox"> Daily reports</label><br>
+                                <label><input type="checkbox"> Weather warnings</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">SMS Notifications</label>
+                            <input type="tel" class="form-input" value="+91 9876543210">
+                            <div style="margin-top: 0.5rem;">
+                                <label><input type="checkbox" checked> Emergency alerts only</label><br>
+                                <label><input type="checkbox"> Critical system failures</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Push Notifications</label>
+                            <div>
+                                <label><input type="checkbox" checked> Browser notifications</label><br>
+                                <label><input type="checkbox" checked> Mobile app notifications</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-success">Save Notification Settings</button>
+                    </div>
+                </div>
+
+                <!-- Alert History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <div class="card-icon">📋</div>
+                            Alert History (Last 30 Days)
+                        </h3>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Type</th>
+                                <th>Message</th>
+                                <th>Zone</th>
+                                <th>Status</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nov 28, 14:45</td>
+                                <td><span style="color: #ef4444;">Critical</span></td>
+                                <td>Battery low - returning to base</td>
+                                <td>-</td>
+                                <td>Active</td>
+                                <td>Auto-return initiated</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 27, 10:32</td>
+                                <td><span style="color: #f59e0b;">Warning</span></td>
+                                <td>Disease detected in crops</td>
+                                <td>Zone B</td>
+                                <td>Resolved</td>
+                                <td>Treatment applied</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 26, 08:15</td>
+                                <td><span style="color: #3b82f6;">Info</span></td>
+                                <td>Scheduled maintenance due</td>
+                                <td>-</td>
+                                <td>Completed</td>
+                                <td>Maintenance performed</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 25, 16:20</td>
+                                <td><span style="color: #f59e0b;">Warning</span></td>
+                                <td>Soil moisture below threshold</td>
+                                <td>Zone A</td>
+                                <td>Resolved</td>
+                                <td>Irrigation scheduled</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 24, 12:45</td>
+                                <td><span style="color: #ef4444;">Critical</span></td>
+                                <td>Communication loss detected</td>
+                                <td>-</td>
+                                <td>Resolved</td>
+                                <td>Connection restored</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close" onclick="hideModal('addUserModal')">&times;</button>
+            </div>
+            <form onsubmit="addUser(event)">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select class="form-select" required>
+                        <option value="">Select role...</option>
+                        <option value="admin">Administrator</option>
+                        <option value="operator">Operator</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-danger" onclick="hideModal('addUserModal')">Cancel</button>
+                    <button type="submit" class="btn btn-success">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
